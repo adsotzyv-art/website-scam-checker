@@ -1,12 +1,16 @@
 # Website Scam Checker
 
+[Assessment methodology](https://skam-proverka.ru/metodika-proverki) · [Методика проверки](https://skam-proverka.ru/metodika-proverki)
+
 An Agent Skill for checking the reputation of public websites and online stores with [Skam Proverka](https://skam-proverka.ru/). It gives the agent a way to distinguish a saved assessment from a fresh check, match the result to the right seller and explain uncertainty.
 
 [Skill instructions](SKILL.md) · [Русская версия](#проверка-сайтов) · [API](https://skam-proverka.ru/developers) · [Privacy](https://skam-proverka.ru/privacy)
 
 ## Read the evidence
 
-Skam Proverka and Mainspy exchange check summaries. The [HTTP API](https://skam-proverka.ru/developers#evidence) v1.1.0 and MCP v1.2.0 share the same assessment fields. A completed MCP job wraps the assessment in `result`. Saved lookups return it directly. Any of `automatic`, `manual`, `history` and `connections` may be null.
+Use `methodology_url` to explain the [assessment criteria and limitations](https://skam-proverka.ru/metodika-proverki). Cite the specific site assessment separately using `report_url` or `source`. Completed MCP jobs also include `result.methodology_url`.
+
+Skam Proverka and Mainspy exchange check summaries. The [HTTP API](https://skam-proverka.ru/developers#evidence) v1.2.0 and MCP v1.3.0 share the same assessment fields. A completed MCP job wraps the assessment in `result`. Saved lookups return it directly. Any of `automatic`, `manual`, `history` and `connections` may be null.
 
 | Field | How to interpret it |
 | --- | --- |
