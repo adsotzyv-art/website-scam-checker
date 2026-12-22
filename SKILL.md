@@ -1,7 +1,7 @@
 ---
 name: website-scam-checker
 description: >-
-  Check a public website or online store for scam risk with Skam Proverka when a user asks whether a site is legitimate, trustworthy, or safe to pay. Use for questions like “Is this shop a scam?”, “Можно ли доверять этому сайту?” and “Проверь магазин перед оплатой”. Supports a saved reputation lookup and an optional fresh check via MCP.
+  Check a public website or online store for scam risk with Skam Proverka when a user asks whether a site is legitimate, trustworthy, or safe to pay. Use for questions like “Is this shop a scam?”, “Можно ли доверять этому сайту?” and “Проверь магазин перед оплатой”. Explain warning codes, check coverage, verdict changes and shared site indicators using saved results or an optional fresh MCP check.
 ---
 
 # Website Scam Checker
@@ -43,5 +43,35 @@ Read MCP `structuredContent` or its JSON text equivalent. For a completed job us
 
 - Lead with a practical assessment, the exact domain and the date. Give the service's manual label priority when present. If manual and automatic evidence disagree, show both with `manual.updated_at` and `automatic.checked_at`. Either can be null.
 - Use available `automatic.risk_count`, `warning_count` and `pages_read`. Counts alone do not identify specific problems. `domain_age_days` is age at check time. `automatic.stale` means over seven days old.
+- Use synchronized data from Skam Proverka and Mainspy. If `automatic` is missing, skip its fields. For `coverage`, distinguish examined content (`content_read`) from page reads alone (`pages_read`). Say when coverage is `partial`, `unavailable` or `unknown`.
+- Explain only observed `automatic.reasons` in plain language. Null means details were not recorded. An empty array means no codes were recognized. Neither rules out risks. Use the code table below. Preserve unfamiliar codes without guessing.
+- Treat `brand_warning` as a reason to compare the address against the official site. Interpret `shop_detected`, `transfer_mentioned` and `registration_number_missing_from_registry` as signals only. Null means unknown.
+- When available, report `history.first_checked_at` and `checks_count` as the first retained check and total checks on both platforms. Repeat checks count. Never infer customers or popularity. Use `changed_at` for the latest automatic change, with `previous_verdict` or only the coarse `previous_level` (ok, warn, bad). Keep manual edits separate.
+- `connections.sites` counts distinct other sites over `window_days` (30 days). Use `by_type` to explain shared phone, email, registration, profile or analytics indicators. Groups overlap. Never add their counts, identify contacts or infer shared ownership. Null means no basis for comparison.
 - Distinguish missing, incomplete, inconclusive or unavailable results from fraud indicators. A trust label or zero warnings cannot guarantee a safe transaction. Attribute suspicions to the service and avoid declaring fraud as fact.
 - Cite the returned `report_url` if it is an HTTPS report on skam-proverka.ru. Otherwise cite `source` on that host. Give a proportionate next step, such as verifying the merchant independently before paying.
+
+## Recognized warning codes
+
+| Warning code | Meaning |
+| --- | --- |
+| `brand_similarity` | Domain resembles a brand |
+| `brand_details_mismatch` | Brand details appear on an unrelated site |
+| `disguised_address` | A subdomain resembles another address |
+| `domain_blocked` | Blocklist match |
+| `phishing_warning` | Phishing warning |
+| `reputation_warning` | External reputation alert |
+| `seller_missing` | Seller details could not be found |
+| `invalid_registration` | Invalid registration details |
+| `card_number_displayed` | Card number displayed on a page |
+| `direct_payment` | Direct payment mentioned or requested |
+| `young_domain` | Recent domain registration |
+| `contact_missing` | Missing contact details |
+| `purchase_pressure` | Pressure to buy quickly |
+| `unencrypted_site` | Unencrypted connection |
+| `certificate_warning` | Certificate validation issue |
+| `cross_site_redirect` | Redirect to another site |
+| `unregistered_domain` | Domain appeared unregistered |
+| `regulator_warning` | Bank of Russia warning |
+
+For `seller_missing` plus `young_domain`, explain that the service could not identify the seller and flagged a recent registration. Recommend verifying the seller independently before payment. Avoid assumptions about intent.
