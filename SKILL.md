@@ -8,6 +8,8 @@ description: >-
 
 Use [Skam Proverka](https://skam-proverka.ru/) as one source of evidence. Answer in the user's language. Follow their restrictions on network access and third-party disclosure.
 
+Use the [assessment methodology](https://skam-proverka.ru/metodika-proverki) to explain how the service weighs evidence and where its coverage ends. Link it separately from the site report when explaining a verdict. Use `methodology_url` only if it matches this exact URL. For completed jobs the field is also in `result`.
+
 ## Identify the public site
 
 - If the seller's address is missing or ambiguous, ask for the public storefront domain. Do not guess from a brand name.
