@@ -1,0 +1,4 @@
+interface:
+  display_name: "Website Scam Checker"
+  short_description: "Check website and store reputation with Skam Proverka"
+  default_prompt: "Use $website-scam-checker to assess this public website and explain the evidence, date and source."
